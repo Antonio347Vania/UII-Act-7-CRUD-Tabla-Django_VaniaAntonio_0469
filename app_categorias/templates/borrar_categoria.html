@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Borrado de Categoría - Soriana</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; color: #343a40; }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #dc3545; /* Rojo para advertencia */
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        .warning-message {
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            padding: 12px 25px;
+            text-decoration: none;
+            color: white;
+            margin: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none; /* Asegura que los botones tengan bordes consistentes */
+            cursor: pointer;
+            display: inline-block; /* Para que los enlaces también se vean como botones */
+        }
+        .confirmar {
+            background-color: #dc3545; /* Rojo para borrar */
+        }
+        .confirmar:hover {
+            background-color: #c82333;
+        }
+        .cancelar {
+            background-color: #6c757d; /* Gris para cancelar */
+        }
+        .cancelar:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Estás seguro de borrar esta categoría?</h1>
+        <p><strong>Nombre de Categoría:</strong> {{ categoria.nombre_categoria }}</p>
+        <p><strong>Departamento:</strong> {{ categoria.departamento }}</p>
+        <p><strong>¿Es perecedero?:</strong> {% if categoria.es_perecedero %}Sí{% else %}No{% endif %}</p>
+        <p><strong>Impuesto Aplicable:</strong> {{ categoria.impuesto_aplicable }}%</p>
+        <p><strong>Descripción:</strong> {{ categoria.descripcion_categoria|default:"No especificada" }}</p>
+
+        <p class="warning-message">¡Esta acción es irreversible!</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn confirmar">Sí, Borrar Categoría</button>
+        </form>
+        <a href="{% url 'listar_categorias' %}" class="btn cancelar">Cancelar</a>
+    </div>
+</body>
+</html>
